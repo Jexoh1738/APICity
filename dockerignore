@@ -1,0 +1,8 @@
+bin/
+obj/
+.git/
+.vs/
+.vscode/
+appsettings.Development.json
+*.md
+supabase/
