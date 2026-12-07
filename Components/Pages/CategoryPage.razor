@@ -25,21 +25,31 @@ else
     <h1 class="page-title">@category.Name</h1>
     <p class="lead">@category.Description</p>
 
-    <section class="api-grid">
-        @foreach (var api in apis)
-        {
-            <ApiCard Api="api" />
-        }
-    </section>
+    <Filters Action="@CategoryPath" Access="@Access" License="@License" Licenses="@licenses" />
 
     @if (apis.Count == 0)
     {
-        <p class="notice">No APIs in this category yet.</p>
+        <p class="notice">@(allCount == 0 ? "No APIs in this category yet." : "No APIs match those filters.")</p>
+    }
+    else
+    {
+        <section class="api-grid">
+            @foreach (var api in apis)
+            {
+                <ApiCard Api="api" />
+            }
+        </section>
     }
 }
 
 @code {
     [Parameter] public string Slug { get; set; } = "";
+    [SupplyParameterFromQuery(Name = "access")] public string? Access { get; set; }
+    [SupplyParameterFromQuery(Name = "license")] public string? License { get; set; }
+
+    private List<string> licenses = new();
+    private int allCount;
+    private string CategoryPath => "/category/" + Slug;
 
     private Category? category;
     private List<ApiItem> apis = new();
@@ -52,7 +62,10 @@ else
         try
         {
             category = await Catalog.GetCategoryAsync(Slug);
-            apis = category is null ? new() : await Catalog.GetApisAsync(Slug);
+            var all = category is null ? new() : await Catalog.GetApisAsync(Slug);
+            allCount = all.Count;
+            licenses = ApiFilters.Licenses(all);
+            apis = ApiFilters.Apply(all, null, Access, License);
             loaded = true;
         }
         catch (Exception ex)

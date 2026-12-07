@@ -1,0 +1,66 @@
+@using APICity.Models
+
+@* Plain HTML GET form: no JavaScript needed. Changing a filter and pressing APPLY reloads the page with ?access=...&license=... *@
+<form class="filters" method="get" action="@Action">
+    @if (!string.IsNullOrWhiteSpace(Q))
+    {
+        <input type="hidden" name="q" value="@Q" />
+    }
+
+    <label>
+        <span>Access</span>
+        <select name="access">
+            <option value="">Any</option>
+            <option value="public" selected="@(Access == "public")">Hosted API</option>
+            <option value="both" selected="@(Access == "both")">Hosted + self-host</option>
+            <option value="self-host" selected="@(Access == "self-host")">Self-host only</option>
+        </select>
+    </label>
+
+    <label>
+        <span>License</span>
+        <select name="license">
+            <option value="">Any</option>
+            @foreach (var l in Licenses)
+            {
+                <option value="@l" selected="@(string.Equals(License, l, StringComparison.OrdinalIgnoreCase))">@l</option>
+            }
+        </select>
+    </label>
+
+    @if (Categories is not null)
+    {
+        <label>
+            <span>Category</span>
+            <select name="cat">
+                <option value="">All</option>
+                @foreach (var c in Categories)
+                {
+                    <option value="@c.Slug" selected="@(Cat == c.Slug)">@c.Name</option>
+                }
+            </select>
+        </label>
+    }
+
+    <button type="submit">APPLY</button>
+    @if (Active)
+    {
+        <a class="clear" href="@ClearHref">CLEAR</a>
+    }
+</form>
+
+@code {
+    [Parameter, EditorRequired] public string Action { get; set; } = "/search";
+    [Parameter] public string? Q { get; set; }
+    [Parameter] public string? Access { get; set; }
+    [Parameter] public string? License { get; set; }
+    [Parameter] public string? Cat { get; set; }
+    [Parameter] public List<string> Licenses { get; set; } = new();
+    [Parameter] public List<Category>? Categories { get; set; }   // leave null to hide the category filter
+
+    private bool Active =>
+        !string.IsNullOrWhiteSpace(Access) || !string.IsNullOrWhiteSpace(License) || !string.IsNullOrWhiteSpace(Cat);
+
+    private string ClearHref =>
+        string.IsNullOrWhiteSpace(Q) ? Action : $"{Action}?q={Uri.EscapeDataString(Q)}";
+}

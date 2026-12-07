@@ -94,4 +94,4 @@ C:\Users\Adrian\Desktop\School\APICity\APICity\obj\Debug\net11.0\APICity.genrunt
 C:\Users\Adrian\Desktop\School\APICity\APICity\obj\Debug\net11.0\ref\APICity.dll
 C:\Users\Adrian\Desktop\School\APICity\APICity\obj\Debug\net11.0\APICity.csproj.Up2Date
 C:\Users\Adrian\Desktop\School\APICity\APICity\obj\Debug\net11.0\APICity.sourcelink.json
-C:\Users\Adrian\Desktop\School\APICity\APICity\obj\Debug\net11.0\compressed\95yg7rrfmh-{0}-eie6e6xahi-eie6e6xahi.gz
+C:\Users\Adrian\Desktop\School\APICity\APICity\obj\Debug\net11.0\compressed\95yg7rrfmh-{0}-180auikxbm-180auikxbm.gz

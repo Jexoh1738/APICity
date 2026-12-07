@@ -15,41 +15,63 @@
 {
     <p class="notice error">@error</p>
 }
-else if (string.IsNullOrWhiteSpace(Query))
-{
-    <p class="notice">Type something above. Try a name, a category, or a license.</p>
-}
 else if (results is null)
 {
-    <p class="notice">Searching...</p>
+    <p class="notice">Loading...</p>
 }
 else
 {
-    <p class="result-count">@results.Count result@(results.Count == 1 ? "" : "s") for "@Query"</p>
+    <Filters Action="/search" Q="@Query" Access="@Access" License="@License" Cat="@Cat"
+             Licenses="@licenses" Categories="@categories" />
 
-    <section class="api-grid">
-        @foreach (var api in results)
-        {
-            <ApiCard Api="api" ShowCategory="true" />
-        }
-    </section>
+    @if (!HasCriteria)
+    {
+        <p class="notice">Type something above, or pick a filter. Try a name, a category, or a license.</p>
+    }
+    else if (results.Count == 0)
+    {
+        <p class="notice">No APIs matched. Try fewer words, a different spelling, or clear the filters.</p>
+    }
+    else
+    {
+        <p class="result-count">@results.Count result@(results.Count == 1 ? "" : "s")@ForQuery</p>
+
+        <section class="api-grid">
+            @foreach (var api in results)
+            {
+                <ApiCard Api="api" ShowCategory="true" />
+            }
+        </section>
+    }
 }
 
 @code {
     [SupplyParameterFromQuery(Name = "q")] public string? Query { get; set; }
+    [SupplyParameterFromQuery(Name = "access")] public string? Access { get; set; }
+    [SupplyParameterFromQuery(Name = "license")] public string? License { get; set; }
+    [SupplyParameterFromQuery(Name = "cat")] public string? Cat { get; set; }
 
     private List<ApiItem>? results;
+    private List<string> licenses = new();
+    private List<Category> categories = new();
     private string? error;
+    private string ForQuery => string.IsNullOrWhiteSpace(Query) ? "" : " for '" + Query + "'";
+
+    private bool HasCriteria =>
+        !string.IsNullOrWhiteSpace(Query) || !string.IsNullOrWhiteSpace(Access)
+        || !string.IsNullOrWhiteSpace(License) || !string.IsNullOrWhiteSpace(Cat);
 
     protected override async Task OnParametersSetAsync()
     {
         error = null;
         results = null;
-        if (string.IsNullOrWhiteSpace(Query)) return;
 
         try
         {
-            results = await Catalog.SearchAsync(Query);
+            var all = await Catalog.GetApisAsync();
+            categories = await Catalog.GetCategoriesAsync();
+            licenses = ApiFilters.Licenses(all);
+            results = HasCriteria ? ApiFilters.Apply(all, Query, Access, License, Cat) : new();
         }
         catch (Exception ex)
         {

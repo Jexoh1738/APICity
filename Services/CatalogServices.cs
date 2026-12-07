@@ -32,6 +32,32 @@ public static class CatalogFilter
     }
 }
 
+// Filters used by the search and category pages. Every filter is optional.
+public static class ApiFilters
+{
+    public static List<ApiItem> Apply(IEnumerable<ApiItem> apis, string? query = null,
+        string? access = null, string? license = null, string? category = null)
+    {
+        var words = (query ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
+        return apis
+            .Where(a => string.IsNullOrWhiteSpace(access) || a.Access == access)
+            .Where(a => string.IsNullOrWhiteSpace(license) || string.Equals(a.License, license, StringComparison.OrdinalIgnoreCase))
+            .Where(a => string.IsNullOrWhiteSpace(category) || a.CategorySlug == category)
+            .Where(a =>
+            {
+                var text = $"{a.Name} {a.Description} {a.CategorySlug} {a.License}";
+                return words.All(w => text.Contains(w, StringComparison.OrdinalIgnoreCase));
+            })
+            .OrderBy(a => a.Name)
+            .ToList();
+    }
+
+    public static List<string> Licenses(IEnumerable<ApiItem> apis) =>
+        apis.Select(a => a.License).Where(l => !string.IsNullOrWhiteSpace(l))
+            .Select(l => l!).Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(l => l).ToList();
+}
+
 // ---------------------------------------------------------------
 // 1) SUPABASE version: reads the real data from your database.
 // ---------------------------------------------------------------
