@@ -49,3 +49,14 @@ In the SQL Editor, run these in order (they live in the `APICity-research` pack)
 3. `seed_apis_round3.sql` (Music and Gaming)
 
 Already ran an OLD `schema.sql` before? Run `migration_002.sql` (adds the `access` column, renames category 6) and `migration_003.sql` (adds Music and Gaming) before the seed files.
+
+
+## 7. Production safety (before deploying)
+1. **Program.cs**: paste PART A and PART B from `Program.cs.SNIPPET.txt` (replaces the old paste).
+2. **Error pages**: copy `Components/Pages/Error.razor` and `NotFound.razor`. If your template already has files with those names, replace them.
+3. **.gitignore**: add the lines from `gitignore.SNIPPET.txt` so your keys file never goes to GitHub.
+4. **Supabase**: run `supabase/verify_security.sql`. RLS must be on, only SELECT policies, no write rights for `anon`.
+5. **On your host**, set two environment variables (double underscore, no JSON file needed):
+   - `Supabase__Url` = your Project URL
+   - `Supabase__AnonKey` = your anon public key
+6. On the live site the app refuses to start without those two values. That is on purpose: it never shows fake data to visitors.

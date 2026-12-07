@@ -2,6 +2,7 @@
 @using APICity.Models
 @using APICity.Services
 @inject ICatalogService Catalog
+@inject ILogger<CategoryPage> Logger
 
 <PageTitle>@(category?.Name ?? "Category") | APICity</PageTitle>
 
@@ -47,6 +48,7 @@ else
 
     protected override async Task OnParametersSetAsync()
     {
+        error = null;
         try
         {
             category = await Catalog.GetCategoryAsync(Slug);
@@ -55,7 +57,8 @@ else
         }
         catch (Exception ex)
         {
-            error = "Could not load this category. (" + ex.Message + ")";
+            Logger.LogError(ex, "Could not load category {Slug}", Slug);
+            error = "This category is unavailable right now. Please try again in a minute.";
         }
     }
 }

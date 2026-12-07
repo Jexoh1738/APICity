@@ -2,6 +2,7 @@
 @using APICity.Models
 @using APICity.Services
 @inject ICatalogService Catalog
+@inject ILogger<Home> Logger
 
 <PageTitle>APICity</PageTitle>
 
@@ -50,7 +51,8 @@ else
         }
         catch (Exception ex)
         {
-            error = "Could not load the catalogue. Check your Supabase settings. (" + ex.Message + ")";
+            Logger.LogError(ex, "Could not load the catalogue from Supabase");
+            error = "The catalogue is unavailable right now. Please try again in a minute.";
         }
     }
 

@@ -21,10 +21,18 @@
         <div><dt>Checked</dt><dd>@(Api.LastChecked?.ToString("MMM d, yyyy") ?? "-")</dd></div>
     </dl>
 
-    <a class="btn" href="@Api.Url" target="_blank" rel="noopener noreferrer">OPEN DOCS</a>
+    @if (SafeUrl is not null)
+    {
+        <a class="btn" href="@SafeUrl" target="_blank" rel="noopener noreferrer">OPEN DOCS</a>
+    }
 </article>
 
 @code {
+    // Only http/https links are rendered, so a bad row can never inject a javascript: link.
+    private string? SafeUrl =>
+        Uri.TryCreate(Api.Url, UriKind.Absolute, out var u) && (u.Scheme == Uri.UriSchemeHttps || u.Scheme == Uri.UriSchemeHttp)
+            ? u.AbsoluteUri : null;
+
     [Parameter, EditorRequired] public ApiItem Api { get; set; } = default!;
     [Parameter] public bool ShowCategory { get; set; }
 

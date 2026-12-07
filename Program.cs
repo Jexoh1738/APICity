@@ -9,21 +9,28 @@ builder.Services.AddRazorComponents()
 
 var sbUrl = builder.Configuration["Supabase:Url"];
 var sbKey = builder.Configuration["Supabase:AnonKey"];
+var sbConfigured = !string.IsNullOrWhiteSpace(sbUrl) && !string.IsNullOrWhiteSpace(sbKey) && !sbUrl.Contains("YOUR-");
 
-if (!string.IsNullOrWhiteSpace(sbUrl) && !string.IsNullOrWhiteSpace(sbKey) && !sbUrl.Contains("YOUR-"))
+if (sbConfigured)
 {
-    // Real data from Supabase
+    Console.WriteLine($"[APICity] Using SUPABASE data: {sbUrl}");
     builder.Services.AddHttpClient<ICatalogService, SupabaseCatalogService>(client =>
     {
-        client.BaseAddress = new Uri(sbUrl.TrimEnd('/') + "/rest/v1/");
+        client.BaseAddress = new Uri(sbUrl!.TrimEnd('/') + "/rest/v1/");
+        client.Timeout = TimeSpan.FromSeconds(10);
         client.DefaultRequestHeaders.Add("apikey", sbKey);
         client.DefaultRequestHeaders.Add("Authorization", $"Bearer {sbKey}");
     });
 }
+else if (builder.Environment.IsDevelopment())
+{
+    Console.WriteLine($"[APICity] Using SAMPLE data. Supabase:Url = '{sbUrl ?? "(not found)"}', environment = {builder.Environment.EnvironmentName}");
+    builder.Services.AddSingleton<ICatalogService, SampleCatalogService>();
+}
 else
 {
-    // Fake sample data so the UI still works
-    builder.Services.AddSingleton<ICatalogService, SampleCatalogService>();
+    throw new InvalidOperationException(
+        "Supabase settings are missing. Set the environment variables Supabase__Url and Supabase__AnonKey on your host.");
 }
 
 var app = builder.Build();
@@ -34,8 +41,20 @@ if (!app.Environment.IsDevelopment())
     app.UseExceptionHandler("/Error", createScopeForErrors: true);
     app.UseHsts();
 }
-app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
+app.UseStatusCodePagesWithReExecute("/not-found");
 app.UseHttpsRedirection();
+
+// Basic safety headers on every response
+app.Use(async (context, next) =>
+{
+    var h = context.Response.Headers;
+    h["X-Content-Type-Options"] = "nosniff";
+    h["Referrer-Policy"] = "strict-origin-when-cross-origin";
+    h["X-Frame-Options"] = "DENY";
+    await next();
+});
+
+app.UseAntiforgery();
 
 app.MapStaticAssets();
 app.MapRazorComponents<App>()

@@ -2,6 +2,7 @@
 @using APICity.Models
 @using APICity.Services
 @inject ICatalogService Catalog
+@inject ILogger<SearchPage> Logger
 
 <PageTitle>Search | APICity</PageTitle>
 
@@ -42,6 +43,7 @@ else
 
     protected override async Task OnParametersSetAsync()
     {
+        error = null;
         results = null;
         if (string.IsNullOrWhiteSpace(Query)) return;
 
@@ -51,7 +53,8 @@ else
         }
         catch (Exception ex)
         {
-            error = "Search failed. (" + ex.Message + ")";
+            Logger.LogError(ex, "Search failed for query {Query}", Query);
+            error = "Search is unavailable right now. Please try again in a minute.";
         }
     }
 }

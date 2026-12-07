@@ -17,7 +17,8 @@ create table if not exists apis (
     version       text,          -- latest version we verified
     last_checked  date,          -- when we last confirmed it works
     access        text check (access in ('public','both','self-host')),  -- hosted API, both, or run-it-yourself
-    created_at    timestamptz not null default now()
+    created_at    timestamptz not null default now(),
+    constraint apis_name_category_unique unique (name, category_slug)
 );
 
 -- Anyone can READ the catalogue. Nobody can change it from the website.
