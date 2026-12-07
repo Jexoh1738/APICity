@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("APICity")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e99eb788fc2de8b9c0e015d07a0a8732d6545add")]
 [assembly: System.Reflection.AssemblyProductAttribute("APICity")]
 [assembly: System.Reflection.AssemblyTitleAttribute("APICity")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

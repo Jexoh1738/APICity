@@ -7,6 +7,10 @@
         {
             <span class="tag">@Api.CategorySlug</span>
         }
+        @if (!string.IsNullOrEmpty(Api.Access))
+        {
+            <span class="tag access-@Api.Access" title="@AccessHint">@AccessLabel</span>
+        }
     </div>
 
     <p class="api-desc">@Api.Description</p>
@@ -23,4 +27,20 @@
 @code {
     [Parameter, EditorRequired] public ApiItem Api { get; set; } = default!;
     [Parameter] public bool ShowCategory { get; set; }
+
+    private string AccessLabel => Api.Access switch
+    {
+        "public" => "Hosted API",
+        "both" => "Hosted + self-host",
+        "self-host" => "Self-host only",
+        _ => ""
+    };
+
+    private string AccessHint => Api.Access switch
+    {
+        "public" => "A free hosted API you can call right away.",
+        "both" => "A hosted API exists, and you can also run your own.",
+        "self-host" => "No public hosted API. You run it yourself.",
+        _ => ""
+    };
 }

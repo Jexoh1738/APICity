@@ -39,4 +39,13 @@ It shows fake sample data first, so you can check the look before Supabase is re
 5. Restart `dotnet watch`. The pages now read from your database.
 
 Only use the **anon** key. Never paste the `service_role` key into this project.
-Your categories will appear, but the cards show "0 APIs" until you add rows to the `apis` table (Table Editor, or the insert example at the bottom of `schema.sql`).
+Your categories will appear, but the cards show "0 APIs" until you add rows to the `apis` table.
+
+## 6. Load the API list
+In the SQL Editor, run these in order (they live in the `APICity-research` pack):
+1. `seed_apis.sql`
+2. `seed_apis_round2.sql`
+
+3. `seed_apis_round3.sql` (Music and Gaming)
+
+Already ran an OLD `schema.sql` before? Run `migration_002.sql` (adds the `access` column, renames category 6) and `migration_003.sql` (adds Music and Gaming) before the seed files.

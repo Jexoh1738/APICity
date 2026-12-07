@@ -32,7 +32,6 @@ C:\Users\Adrian\Desktop\School\APICity\APICity\obj\Debug\net11.0\scopedcss\bundl
 C:\Users\Adrian\Desktop\School\APICity\APICity\obj\Debug\net11.0\scopedcss\projectbundle\APICity.bundle.scp.css
 C:\Users\Adrian\Desktop\School\APICity\APICity\obj\Debug\net11.0\compressed\5i5w8c6erv-{0}-tchfgznwy8-tchfgznwy8.gz
 C:\Users\Adrian\Desktop\School\APICity\APICity\obj\Debug\net11.0\compressed\8j0dvbf98s-{0}-fbxop1lc8s-fbxop1lc8s.gz
-C:\Users\Adrian\Desktop\School\APICity\APICity\obj\Debug\net11.0\compressed\95yg7rrfmh-{0}-49xc90w8vo-49xc90w8vo.gz
 C:\Users\Adrian\Desktop\School\APICity\APICity\obj\Debug\net11.0\compressed\9amgsrz8f5-{0}-m63nr5e1wm-m63nr5e1wm.gz
 C:\Users\Adrian\Desktop\School\APICity\APICity\obj\Debug\net11.0\compressed\63r2ji4dni-{0}-gaqwphjnqn-gaqwphjnqn.gz
 C:\Users\Adrian\Desktop\School\APICity\APICity\obj\Debug\net11.0\compressed\er0mshrkjc-{0}-ru2cxr19xd-ru2cxr19xd.gz
@@ -94,3 +93,5 @@ C:\Users\Adrian\Desktop\School\APICity\APICity\obj\Debug\net11.0\swae.build.ex.c
 C:\Users\Adrian\Desktop\School\APICity\APICity\obj\Debug\net11.0\APICity.genruntimeconfig.cache
 C:\Users\Adrian\Desktop\School\APICity\APICity\obj\Debug\net11.0\ref\APICity.dll
 C:\Users\Adrian\Desktop\School\APICity\APICity\obj\Debug\net11.0\APICity.csproj.Up2Date
+C:\Users\Adrian\Desktop\School\APICity\APICity\obj\Debug\net11.0\APICity.sourcelink.json
+C:\Users\Adrian\Desktop\School\APICity\APICity\obj\Debug\net11.0\compressed\95yg7rrfmh-{0}-eie6e6xahi-eie6e6xahi.gz

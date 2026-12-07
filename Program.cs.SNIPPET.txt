@@ -8,6 +8,7 @@ var sbKey = builder.Configuration["Supabase:AnonKey"];
 
 if (!string.IsNullOrWhiteSpace(sbUrl) && !string.IsNullOrWhiteSpace(sbKey) && !sbUrl.Contains("YOUR-"))
 {
+    Console.WriteLine($"[APICity] Using SUPABASE data: {sbUrl}");
     // Real data from Supabase
     builder.Services.AddHttpClient<ICatalogService, SupabaseCatalogService>(client =>
     {
@@ -18,6 +19,7 @@ if (!string.IsNullOrWhiteSpace(sbUrl) && !string.IsNullOrWhiteSpace(sbKey) && !s
 }
 else
 {
+    Console.WriteLine($"[APICity] Using SAMPLE data. Supabase:Url = '{sbUrl ?? "(not found)"}', environment = {builder.Environment.EnvironmentName}");
     // Fake sample data so the UI still works
     builder.Services.AddSingleton<ICatalogService, SampleCatalogService>();
 }

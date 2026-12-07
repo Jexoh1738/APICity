@@ -22,4 +22,5 @@ public class ApiItem
     [JsonPropertyName("license")] public string? License { get; set; }
     [JsonPropertyName("version")] public string? Version { get; set; }
     [JsonPropertyName("last_checked")] public DateOnly? LastChecked { get; set; }
+    [JsonPropertyName("access")] public string? Access { get; set; }   // public | both | self-host
 }

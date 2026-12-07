@@ -152,3 +152,12 @@ h1, h2, h3 { font-family: var(--font-head); font-weight: 400; letter-spacing: .0
     .topbar { flex-direction: column; align-items: stretch; padding: .8rem 1rem; }
     .searchbar { max-width: none; }
 }
+
+/* access badges (hosted vs self-host) */
+.tag.access-public { color: var(--accent); border-color: var(--accent); }
+.tag.access-both { color: var(--text, #ddd); }
+.tag.access-self-host { border-style: dashed; }
+.api-head { gap: .4rem; flex-wrap: wrap; }
+
+/* Blazor focuses the page <h1> after navigation (FocusOnNavigate). Hide the outline it draws. */
+h1:focus, h1:focus-visible { outline: none; }
