@@ -1,0 +1,61 @@
+@page "/category/{Slug}"
+@using APICity.Models
+@using APICity.Services
+@inject ICatalogService Catalog
+
+<PageTitle>@(category?.Name ?? "Category") | APICity</PageTitle>
+
+<a class="back" href="/">&larr; ALL CATEGORIES</a>
+
+@if (error is not null)
+{
+    <p class="notice error">@error</p>
+}
+else if (!loaded)
+{
+    <p class="notice">Loading...</p>
+}
+else if (category is null)
+{
+    <p class="notice">That category doesn't exist.</p>
+}
+else
+{
+    <h1 class="page-title">@category.Name</h1>
+    <p class="lead">@category.Description</p>
+
+    <section class="api-grid">
+        @foreach (var api in apis)
+        {
+            <ApiCard Api="api" />
+        }
+    </section>
+
+    @if (apis.Count == 0)
+    {
+        <p class="notice">No APIs in this category yet.</p>
+    }
+}
+
+@code {
+    [Parameter] public string Slug { get; set; } = "";
+
+    private Category? category;
+    private List<ApiItem> apis = new();
+    private bool loaded;
+    private string? error;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        try
+        {
+            category = await Catalog.GetCategoryAsync(Slug);
+            apis = category is null ? new() : await Catalog.GetApisAsync(Slug);
+            loaded = true;
+        }
+        catch (Exception ex)
+        {
+            error = "Could not load this category. (" + ex.Message + ")";
+        }
+    }
+}

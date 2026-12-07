@@ -1,0 +1,26 @@
+@using APICity.Models
+
+<article class="api-card">
+    <div class="api-head">
+        <h3>@Api.Name</h3>
+        @if (ShowCategory)
+        {
+            <span class="tag">@Api.CategorySlug</span>
+        }
+    </div>
+
+    <p class="api-desc">@Api.Description</p>
+
+    <dl class="api-meta">
+        <div><dt>License</dt><dd>@(Api.License ?? "-")</dd></div>
+        <div><dt>Version</dt><dd>@(Api.Version ?? "-")</dd></div>
+        <div><dt>Checked</dt><dd>@(Api.LastChecked?.ToString("MMM d, yyyy") ?? "-")</dd></div>
+    </dl>
+
+    <a class="btn" href="@Api.Url" target="_blank" rel="noopener noreferrer">OPEN DOCS</a>
+</article>
+
+@code {
+    [Parameter, EditorRequired] public ApiItem Api { get; set; } = default!;
+    [Parameter] public bool ShowCategory { get; set; }
+}

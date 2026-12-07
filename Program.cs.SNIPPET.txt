@@ -1,0 +1,23 @@
+// ADD THESE LINES to your existing Program.cs
+// Put them right after:  var builder = WebApplication.CreateBuilder(args);
+// (and before:           var app = builder.Build(); )
+// Also add this at the very top of the file:  using APICity.Services;
+
+var sbUrl = builder.Configuration["Supabase:Url"];
+var sbKey = builder.Configuration["Supabase:AnonKey"];
+
+if (!string.IsNullOrWhiteSpace(sbUrl) && !string.IsNullOrWhiteSpace(sbKey) && !sbUrl.Contains("YOUR-"))
+{
+    // Real data from Supabase
+    builder.Services.AddHttpClient<ICatalogService, SupabaseCatalogService>(client =>
+    {
+        client.BaseAddress = new Uri(sbUrl.TrimEnd('/') + "/rest/v1/");
+        client.DefaultRequestHeaders.Add("apikey", sbKey);
+        client.DefaultRequestHeaders.Add("Authorization", $"Bearer {sbKey}");
+    });
+}
+else
+{
+    // Fake sample data so the UI still works
+    builder.Services.AddSingleton<ICatalogService, SampleCatalogService>();
+}

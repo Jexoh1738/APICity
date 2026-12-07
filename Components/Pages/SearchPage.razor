@@ -1,0 +1,57 @@
+@page "/search"
+@using APICity.Models
+@using APICity.Services
+@inject ICatalogService Catalog
+
+<PageTitle>Search | APICity</PageTitle>
+
+<a class="back" href="/">&larr; ALL CATEGORIES</a>
+
+<h1 class="page-title">Search the Net</h1>
+<SearchBar Large="true" Value="@Query" />
+
+@if (error is not null)
+{
+    <p class="notice error">@error</p>
+}
+else if (string.IsNullOrWhiteSpace(Query))
+{
+    <p class="notice">Type something above. Try a name, a category, or a license.</p>
+}
+else if (results is null)
+{
+    <p class="notice">Searching...</p>
+}
+else
+{
+    <p class="result-count">@results.Count result@(results.Count == 1 ? "" : "s") for "@Query"</p>
+
+    <section class="api-grid">
+        @foreach (var api in results)
+        {
+            <ApiCard Api="api" ShowCategory="true" />
+        }
+    </section>
+}
+
+@code {
+    [SupplyParameterFromQuery(Name = "q")] public string? Query { get; set; }
+
+    private List<ApiItem>? results;
+    private string? error;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        results = null;
+        if (string.IsNullOrWhiteSpace(Query)) return;
+
+        try
+        {
+            results = await Catalog.SearchAsync(Query);
+        }
+        catch (Exception ex)
+        {
+            error = "Search failed. (" + ex.Message + ")";
+        }
+    }
+}

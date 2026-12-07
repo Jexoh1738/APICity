@@ -1,0 +1,58 @@
+@page "/"
+@using APICity.Models
+@using APICity.Services
+@inject ICatalogService Catalog
+
+<PageTitle>APICity</PageTitle>
+
+<section class="hero">
+    <p class="eyebrow">THE OPEN SOURCE API CATALOGUE</p>
+    <h1>Find your next API.</h1>
+    <p class="lead">Open source. Up to date. Latest version. Six categories, ten picks each.</p>
+    <SearchBar Large="true" />
+</section>
+
+@if (error is not null)
+{
+    <p class="notice error">@error</p>
+}
+else if (categories is null)
+{
+    <p class="notice">Loading...</p>
+}
+else
+{
+    <section class="cat-grid">
+        @for (var i = 0; i < categories.Count; i++)
+        {
+            var cat = categories[i];
+            <a class="cat-card" href="/category/@cat.Slug">
+                <span class="num">@((i + 1).ToString("00"))</span>
+                <h2>@cat.Name</h2>
+                <p>@cat.Description</p>
+                <span class="count">@CountFor(cat.Slug) APIs</span>
+            </a>
+        }
+    </section>
+}
+
+@code {
+    private List<Category>? categories;
+    private List<ApiItem> apis = new();
+    private string? error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            categories = await Catalog.GetCategoriesAsync();
+            apis = await Catalog.GetApisAsync();
+        }
+        catch (Exception ex)
+        {
+            error = "Could not load the catalogue. Check your Supabase settings. (" + ex.Message + ")";
+        }
+    }
+
+    private int CountFor(string slug) => apis.Count(a => a.CategorySlug == slug);
+}

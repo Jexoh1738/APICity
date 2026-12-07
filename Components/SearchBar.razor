@@ -1,0 +1,9 @@
+<form class="searchbar @(Large ? "large" : "")" action="/search" method="get">
+    <input type="search" name="q" value="@Value" placeholder="Search the Net..." autocomplete="off" />
+    <button type="submit">GO</button>
+</form>
+
+@code {
+    [Parameter] public string? Value { get; set; }
+    [Parameter] public bool Large { get; set; }
+}

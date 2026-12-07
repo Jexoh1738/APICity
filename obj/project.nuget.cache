@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "Tt+jIy/pwX4=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Adrian\\Desktop\\School\\APICity\\APICity\\APICity.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Adrian\\.nuget\\packages\\microsoft.aspnetcore.app.internal.assets\\11.0.0\\microsoft.aspnetcore.app.internal.assets.11.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}
